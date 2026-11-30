@@ -5,93 +5,156 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>家族キャンプ入門ナビ｜子連れ・初心者の道具リスト、テントの選び方、レンタルの活用法</title>
 <meta name="description" content="子連れ・初心者のための家族キャンプ入門サイト。道具リスト、ファミリーテントの選び方、キャンプ場の選び方、子連れの注意点、レンタルの活用法をわかりやすく解説します。">
-<script src="https://cdn.tailwindcss.com"></script>
-<style>body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-[#F5F2E9] text-stone-800 antialiased">
-
-<header class="bg-white border-b border-[#DCE3D2] sticky top-0 z-40">
-<div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
-<a href="index.html" class="font-bold text-lg text-stone-800">家族キャンプ入門<span class="text-[#2E5339]">ナビ</span></a>
-<nav class="text-sm space-x-4">
-<a href="#articles" class="text-stone-600 hover:text-[#2E5339]">記事一覧</a>
-<a href="privacy.html" class="text-stone-600 hover:text-[#2E5339]">運営者情報</a>
+<body>
+<header class="masthead">
+<div class="mast-top">
+<span>キャンプラボ編集部が運営</span>
+<span>家族キャンプは、準備で8割決まります</span>
+</div>
+<div class="mast-rule"></div>
+<div class="mast-title">
+<a href="index.html" class="logo-big">家族キャンプ入門<span class="accent">ナビ</span></a>
+<p class="mast-tag">道具をそろえすぎて疲れる、テント選びで失敗する、子どもが退屈する――初めての家族キャンプでつまずきやすいポイントを、道具・場所・安全の3つに分けてやさしく解説します。</p>
+</div>
+<div class="mast-double"></div>
+<nav class="mast-nav">
+<a href="#articles">記事一覧</a>
+<a href="#feature">特集</a>
+<a href="#categories">カテゴリ</a>
+<a href="privacy.html">運営者情報</a>
 </nav>
-</div>
 </header>
-
-<section class="max-w-4xl mx-auto px-4 pt-10 pb-6 text-center">
-<p class="inline-block bg-[#2E5339] text-white text-sm font-bold px-4 py-1 rounded-full">初心者・子連れ向け</p>
-<h1 class="text-3xl sm:text-4xl font-bold mt-4 leading-snug">家族キャンプは、<br>準備で8割決まります</h1>
-<p class="text-stone-600 mt-4 leading-relaxed">道具をそろえすぎて疲れる、テント選びで失敗する、子どもが退屈する――。<br>初めての家族キャンプでつまずきやすいポイントを、道具・場所・安全の3つに分けてやさしく解説します。まずはレンタルや手ぶらプランで気軽に始める方法も紹介します。</p>
-</section>
-
-<main id="articles" class="max-w-4xl mx-auto px-4 pb-16">
-<h2 class="text-xl font-bold border-l-4 border-[#2E5339] pl-3 mb-5">記事一覧</h2>
-<div class="grid sm:grid-cols-2 gap-5">
-
-<a href="fuyu-camp.html" class="block bg-white rounded-2xl shadow-sm border border-[#DCE3D2] p-6 hover:shadow-md transition">
-<p class="text-xs font-bold text-[#2E5339] bg-[#EDF2E6] inline-block px-2 py-1 rounded">季節の心得</p>
-<h3 class="font-bold text-lg mt-3 leading-snug">冬キャンプ初心者の注意点｜寒さ対策と考え方</h3>
-<p class="text-sm text-stone-600 mt-2 leading-relaxed">夜明け前の冷え込み、重ね着と地面対策、結露と一酸化炭素中毒の注意点など、冬キャンプの寒さ対策の考え方を整理しました。</p>
-</a>
-
-<a href="dougu.html" class="block bg-white rounded-2xl shadow-sm border border-[#DCE3D2] p-6 hover:shadow-md transition">
-<p class="text-xs font-bold text-[#2E5339] bg-[#EDF2E6] inline-block px-2 py-1 rounded">道具の準備</p>
-<h3 class="font-bold text-lg mt-3 leading-snug">初心者のキャンプ道具リスト｜必須のもの・後回しでいいもの</h3>
-<p class="text-sm text-stone-600 mt-2 leading-relaxed">最初から全部買う必要はありません。泊まりに最低限いるものと、慣れてからでいいものを仕分けし、予算の目安も紹介します。</p>
-</a>
-
-<a href="tent.html" class="block bg-white rounded-2xl shadow-sm border border-[#DCE3D2] p-6 hover:shadow-md transition">
-<p class="text-xs font-bold text-[#2E5339] bg-[#EDF2E6] inline-block px-2 py-1 rounded">テント選び</p>
-<h3 class="font-bold text-lg mt-3 leading-snug">ファミリーテントの選び方｜形状・人数表記の見方・設営のしやすさ</h3>
-<p class="text-sm text-stone-600 mt-2 leading-relaxed">「4人用」と書いてあっても家族4人では狭いことがあります。人数表記の落とし穴と、初心者でも立てやすいテントの条件を解説します。</p>
-</a>
-
-<a href="basho.html" class="block bg-white rounded-2xl shadow-sm border border-[#DCE3D2] p-6 hover:shadow-md transition">
-<p class="text-xs font-bold text-[#2E5339] bg-[#EDF2E6] inline-block px-2 py-1 rounded">キャンプ場選び</p>
-<h3 class="font-bold text-lg mt-3 leading-snug">キャンプ場の選び方｜設備・区画・子連れ向けチェックポイント</h3>
-<p class="text-sm text-stone-600 mt-2 leading-relaxed">炊事場やトイレの清潔さ、区画の広さ、売店の有無。子連れで失敗しないために予約前に確認したいポイントをまとめました。</p>
-</a>
-
-<a href="kozure.html" class="block bg-white rounded-2xl shadow-sm border border-[#DCE3D2] p-6 hover:shadow-md transition">
-<p class="text-xs font-bold text-[#2E5339] bg-[#EDF2E6] inline-block px-2 py-1 rounded">子連れの心得</p>
-<h3 class="font-bold text-lg mt-3 leading-snug">子連れキャンプの注意点｜安全・虫と日差し対策・夜の過ごし方</h3>
-<p class="text-sm text-stone-600 mt-2 leading-relaxed">火や水の事故を防ぐルール作り、虫刺され・熱中症対策、夜にぐずらない工夫まで。安心して楽しむための基本を押さえます。</p>
-</a>
-
-<a href="ame.html" class="block bg-white rounded-2xl shadow-sm border border-[#DCE3D2] p-6 hover:shadow-md transition">
-<p class="text-xs font-bold text-[#2E5339] bg-[#EDF2E6] inline-block px-2 py-1 rounded">天気と撤収</p>
-<h3 class="font-bold text-lg mt-3 leading-snug">ファミリーキャンプの雨対策と撤収のコツ｜濡れても慌てない準備と片付け方</h3>
-<p class="text-sm text-stone-600 mt-2 leading-relaxed">行くかやめるかの判断基準、雨対策グッズ、設営の工夫、濡れた道具の撤収手順と帰宅後の乾燥までをまとめました。</p>
-</a>
-
-<a href="rental.html" class="block bg-white rounded-2xl shadow-sm border border-[#DCE3D2] p-6 hover:shadow-md transition">
-<p class="text-xs font-bold text-[#2E5339] bg-[#EDF2E6] inline-block px-2 py-1 rounded">レンタル活用</p>
-<h3 class="font-bold text-lg mt-3 leading-snug">レンタルを活用するキャンプの始め方｜手ぶらプランと購入との比較</h3>
-<p class="text-sm text-stone-600 mt-2 leading-relaxed">道具を買う前にレンタルで試すのが失敗しないコツ。手ぶらプランの相場や、買う場合との費用比較の考え方を紹介します。</p>
-</a>
-
-<a href="nebukuro.html" class="block bg-white rounded-2xl shadow-sm border border-[#DCE3D2] p-6 hover:shadow-md transition">
-<p class="text-xs font-bold text-[#2E5339] bg-[#EDF2E6] inline-block px-2 py-1 rounded">道具</p>
-<h3 class="font-bold text-lg mt-3 leading-snug">ファミリー向け寝袋（シュラフ）の選び方｜形状と快適使用温度の見方、子ども用の注意点</h3>
-<p class="text-sm text-stone-600 mt-2 leading-relaxed">封筒型とマミー型の違い、快適使用温度とリミット温度の見方、ダウンと化繊の特徴、子ども用サイズと底冷え対策はマットが要という基本を解説します。</p>
-</a>
-
-<div class="bg-[#EDF2E6] rounded-2xl border border-[#C9D6BC] p-6">
-<p class="text-xs font-bold text-[#2E5339] bg-white inline-block px-2 py-1 rounded">はじめての方へ</p>
-<h3 class="font-bold text-lg mt-3 leading-snug">まずは「デイキャンプ」や「手ぶらプラン」から</h3>
-<p class="text-sm text-stone-600 mt-2 leading-relaxed">いきなり泊まりに挑戦しなくて大丈夫です。日帰りのデイキャンプで道具の使い方と子どもの反応を見てから、泊まりにステップアップすると失敗がぐっと減ります。</p>
+<main class="wrap">
+<section class="lead">
+<p class="lead-kicker">最新記事 ─ 季節の心得</p>
+<div class="lead-grid">
+<div>
+<h2><a href="fuyu-camp.html">冬キャンプ初心者の注意点｜寒さ対策と考え方</a></h2>
+<p class="excerpt">夜明け前の冷え込み、重ね着と地面対策、結露と一酸化炭素中毒の注意点など、冬キャンプの寒さ対策の考え方を整理しました。まずはレンタルや手ぶらプランで気軽に始める方法も、このサイトではあわせて紹介しています。</p>
+<p class="meta"><span>2026年11月27日公開</span><span>キャンプラボ編集部</span><span>読了目安：約6分</span></p>
+<a href="fuyu-camp.html" class="btn">記事を読む →</a>
 </div>
-
+<figure class="photo">
+<img src="https://images.pexels.com/photos/10555794/pexels-photo-10555794.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="雪の上に張られたキャンプのテント">
+<figcaption>Photo: Pexels</figcaption>
+</figure>
 </div>
-
-<section class="mt-12 bg-white rounded-2xl border border-[#DCE3D2] p-6">
-<h2 class="font-bold text-lg">このサイトについて</h2>
-<p class="text-sm text-stone-600 mt-2 leading-relaxed">「キャンプラボ編集部」が運営する、初心者と子連れ家族のためのキャンプ情報サイトです。道具の価格やキャンプ場の料金は変動するため、目安として記載しています。実際の利用にあたっては、各メーカーやキャンプ場の公式情報をご確認ください。安全に関する内容は一般的な注意事項としてまとめています。</p>
 </section>
-<section class="mt-12 bg-white rounded-2xl border border-stone-200 p-6">
-<h2 class="font-bold text-base">おすすめのサービス（PR）</h2>
+<section class="theme-box" id="feature">
+<div class="month">
+<p class="m">初</p>
+<p class="y">はじめての方へ</p>
+</div>
+<div>
+<h2>まずは「デイキャンプ」や「手ぶらプラン」から</h2>
+<p>いきなり泊まりに挑戦しなくて大丈夫です。日帰りのデイキャンプで道具の使い方と子どもの反応を見てから、泊まりにステップアップすると失敗がぐっと減ります。</p>
+</div>
+<div>
+<a href="rental.html" class="btn">レンタルの記事を見る →</a>
+</div>
+</section>
+<section class="memo" style="max-width:44rem;margin-left:auto;margin-right:auto;">
+<p class="memo-label">編集部のメモ</p>
+<p>家族キャンプの失敗の多くは、現地ではなく準備の段階で決まります。道具を買いそろえる前にまず借りてみる、人数表記をうのみにしない、やめる基準を先に決めておく。このサイトの記事は、その順序で読めるように並べています。</p>
+<p class="sign">─ キャンプラボ編集部</p>
+</section>
+<section id="categories">
+<div class="section-head">
+<h2>カテゴリから探す</h2>
+<span class="sub">テーマ別の入り口</span>
+</div>
+<div class="cat-grid">
+<a href="dougu.html"><span class="cat-name">道具の準備</span><p class="cat-desc">道具リストと寝袋の選び方（2本）</p></a>
+<a href="tent.html"><span class="cat-name">テント選び</span><p class="cat-desc">形状・人数表記・設営のしやすさ（1本）</p></a>
+<a href="basho.html"><span class="cat-name">キャンプ場選び</span><p class="cat-desc">設備・区画・子連れ向けチェック（1本）</p></a>
+<a href="kozure.html"><span class="cat-name">子連れの心得</span><p class="cat-desc">安全・虫と日差し・夜の過ごし方（1本）</p></a>
+<a href="fuyu-camp.html"><span class="cat-name">季節と天気</span><p class="cat-desc">冬の寒さ対策と雨対策・撤収（2本）</p></a>
+<a href="rental.html"><span class="cat-name">レンタル活用</span><p class="cat-desc">手ぶらプランと購入との比較（1本）</p></a>
+</div>
+</section>
+<section id="articles">
+<div class="section-head">
+<h2>記事一覧</h2>
+<span class="sub">全8本・新しい順</span>
+</div>
+<div class="post-list">
+<a href="fuyu-camp.html" class="post-row">
+<span class="thumb"><img src="https://images.pexels.com/photos/10555794/pexels-photo-10555794.jpeg?auto=compress&cs=tinysrgb&w=400" alt="雪の上に張られたテント" loading="lazy"></span>
+<span>
+<span class="p-meta"><span>2026.11.27</span><span class="p-cat">季節の心得</span></span>
+<h3>冬キャンプ初心者の注意点｜寒さ対策と考え方</h3>
+<p class="p-ex">夜明け前の冷え込み、重ね着と地面対策、結露と一酸化炭素中毒の注意点など、冬キャンプの寒さ対策の考え方を整理しました。</p>
+</span>
+</a>
+<a href="dougu.html" class="post-row">
+<span class="thumb"><img src="https://images.pexels.com/photos/6608038/pexels-photo-6608038.jpeg?auto=compress&cs=tinysrgb&w=400" alt="並べたキャンプ用品" loading="lazy"></span>
+<span>
+<span class="p-meta"><span>2026.11.26</span><span class="p-cat">道具の準備</span></span>
+<h3>初心者のキャンプ道具リスト｜必須のもの・後回しでいいもの</h3>
+<p class="p-ex">最初から全部買う必要はありません。泊まりに最低限いるものと、慣れてからでいいものを仕分けし、予算の目安も紹介します。</p>
+</span>
+</a>
+<a href="tent.html" class="post-row">
+<span class="thumb"><img src="https://images.pexels.com/photos/6324396/pexels-photo-6324396.jpeg?auto=compress&cs=tinysrgb&w=400" alt="テントを組み立てる人たち" loading="lazy"></span>
+<span>
+<span class="p-meta"><span>2026.11.26</span><span class="p-cat">テント選び</span></span>
+<h3>ファミリーテントの選び方｜形状・人数表記の見方・設営のしやすさ</h3>
+<p class="p-ex">「4人用」と書いてあっても家族4人では狭いことがあります。人数表記の落とし穴と、初心者でも立てやすいテントの条件を解説します。</p>
+</span>
+</a>
+<a href="basho.html" class="post-row">
+<span class="thumb"><img src="https://images.pexels.com/photos/4276016/pexels-photo-4276016.jpeg?auto=compress&cs=tinysrgb&w=400" alt="湖のほとりのテント" loading="lazy"></span>
+<span>
+<span class="p-meta"><span>2026.11.26</span><span class="p-cat">キャンプ場選び</span></span>
+<h3>キャンプ場の選び方｜設備・区画・子連れ向けチェックポイント</h3>
+<p class="p-ex">炊事場やトイレの清潔さ、区画の広さ、売店の有無。子連れで失敗しないために予約前に確認したいポイントをまとめました。</p>
+</span>
+</a>
+<a href="kozure.html" class="post-row">
+<span class="thumb"><img src="https://images.pexels.com/photos/9210487/pexels-photo-9210487.jpeg?auto=compress&cs=tinysrgb&w=400" alt="森でキャンプを楽しむ家族" loading="lazy"></span>
+<span>
+<span class="p-meta"><span>2026.11.26</span><span class="p-cat">子連れの心得</span></span>
+<h3>子連れキャンプの注意点｜安全・虫と日差し対策・夜の過ごし方</h3>
+<p class="p-ex">火や水の事故を防ぐルール作り、虫刺され・熱中症対策、夜にぐずらない工夫まで。安心して楽しむための基本を押さえます。</p>
+</span>
+</a>
+<a href="ame.html" class="post-row">
+<span class="thumb"><img src="https://images.pexels.com/photos/15116046/pexels-photo-15116046.jpeg?auto=compress&cs=tinysrgb&w=400" alt="湖畔キャンプの傘とテント" loading="lazy"></span>
+<span>
+<span class="p-meta"><span>2026.11.26</span><span class="p-cat">天気と撤収</span></span>
+<h3>ファミリーキャンプの雨対策と撤収のコツ｜濡れても慌てない準備と片付け方</h3>
+<p class="p-ex">行くかやめるかの判断基準、雨対策グッズ、設営の工夫、濡れた道具の撤収手順と帰宅後の乾燥までをまとめました。</p>
+</span>
+</a>
+<a href="rental.html" class="post-row">
+<span class="thumb"><img src="https://images.pexels.com/photos/6271630/pexels-photo-6271630.jpeg?auto=compress&cs=tinysrgb&w=400" alt="川辺のテントとチェア" loading="lazy"></span>
+<span>
+<span class="p-meta"><span>2026.11.26</span><span class="p-cat">レンタル活用</span></span>
+<h3>レンタルを活用するキャンプの始め方｜手ぶらプランと購入との比較</h3>
+<p class="p-ex">道具を買う前にレンタルで試すのが失敗しないコツ。手ぶらプランの相場や、買う場合との費用比較の考え方を紹介します。</p>
+</span>
+</a>
+<a href="nebukuro.html" class="post-row">
+<span class="thumb"><img src="https://images.pexels.com/photos/10772129/pexels-photo-10772129.jpeg?auto=compress&cs=tinysrgb&w=400" alt="テントの中の寝袋" loading="lazy"></span>
+<span>
+<span class="p-meta"><span>2026.11.26</span><span class="p-cat">道具</span></span>
+<h3>ファミリー向け寝袋（シュラフ）の選び方｜形状と快適使用温度の見方、子ども用の注意点</h3>
+<p class="p-ex">封筒型とマミー型の違い、快適使用温度とリミット温度の見方、ダウンと化繊の特徴、子ども用サイズと底冷え対策はマットが要という基本を解説します。</p>
+</span>
+</a>
+</div>
+</section>
+<section class="panel">
+<h2>このサイトについて</h2>
+<p>「キャンプラボ編集部」が運営する、初心者と子連れ家族のためのキャンプ情報サイトです。道具の価格やキャンプ場の料金は変動するため、目安として記載しています。実際の利用にあたっては、各メーカーやキャンプ場の公式情報をご確認ください。安全に関する内容は一般的な注意事項としてまとめています。</p>
+</section>
+<section class="panel">
+<h2>おすすめのサービス（PR）</h2>
 <p style="text-align:center;margin:16px 0 4px;"><a href="https://px.a8.net/svt/ejp?a8mat=4BGUDN+GFT1HM+4U5Q+BX3J6" rel="nofollow"></a>
 <img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BGUDN+GFT1HM+4U5Q+BX3J6" alt=""></p>
 <div style="text-align:center;margin:8px 0 16px;"><a href="https://px.a8.net/svt/ejp?a8mat=4BGUDN+GFT1HM+4U5Q+C2VV5" rel="nofollow">
@@ -119,20 +182,22 @@
 <img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BGUE0+APZ2I+4NJ4+67RK1" alt=""></div>
 <p style="text-align:center;margin:16px 0 4px;"><a href="//af.moshimo.com/af/c/click?a_id=5928797&p_id=6809&pc_id=19488&pl_id=86732" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc>ギフテリアのカタログギフトをチェックする</a><img src="//i.moshimo.com/af/i/impression?a_id=5928797&p_id=6809&pc_id=19488&pl_id=86732" width="1" height="1" style="border:none;" loading="lazy"></p>
 </section>
-<section class="mt-12 bg-white rounded-2xl border border-[#DCE3D2] p-6">
-<h2 class="font-bold text-base">omni-laboの関連サイト</h2>
-<p class="text-xs text-stone-500 mt-3 leading-loose"><a href="https://omni-labo.github.io/kosodate-navi/" class="underline">子育てのお金と手続きナビ</a> ｜ <a href="https://omni-labo.github.io/inu-navi/" class="underline">わんこと暮らしナビ</a> ｜ <a href="https://omni-labo.github.io/kakei-navi/" class="underline">家計見直しナビ</a> ｜ <a href="https://omni-labo.github.io/ryoko-navi/" class="underline">子連れ家族旅行ナビ</a> ｜ <a href="https://omni-labo.github.io/jitan-navi/" class="underline">時短家電ナビ</a> ｜ <a href="https://omni-labo.github.io/kyoiku-navi/" class="underline">子どもの習い事ナビ</a> ｜ <a href="https://omni-labo.github.io/work-navi/" class="underline">在宅ワーク環境ナビ</a> ｜ <a href="https://omni-labo.github.io/takushoku-navi/" class="underline">宅食・健康ごはんナビ</a> ｜ <a href="https://omni-labo.github.io/car-navi/" class="underline">カー用品ナビ</a> ｜ <a href="https://omni-labo.github.io/baby-navi/" class="underline">ベビー用品ナビ</a> ｜ <a href="https://omni-labo.github.io/hikkoshi-navi/" class="underline">引越し・新生活ナビ</a> ｜ <a href="https://omni-labo.github.io/biyou-navi/" class="underline">スキンケア入門ナビ</a> ｜ <a href="https://omni-labo.github.io/fitness-navi/" class="underline">おうちフィットネスナビ</a> ｜ <a href="https://omni-labo.github.io/engei-navi/" class="underline">ガーデニング入門ナビ</a> ｜ <a href="https://omni-labo.github.io/diy-navi/" class="underline">DIY入門ナビ</a> ｜ <a href="https://omni-labo.github.io/tsuri-navi/" class="underline">釣り入門ナビ</a> ｜ <a href="https://omni-labo.github.io/tozan-navi/" class="underline">登山・ハイキング入門ナビ</a> ｜ <a href="https://omni-labo.github.io/bosai-navi/" class="underline">防災グッズナビ</a> ｜ <a href="https://omni-labo.github.io/gift-navi/" class="underline">ギフト選びナビ</a></p>
+<section class="panel">
+<h2>omni-laboの関連サイト</h2>
+<p class="sisters"><a href="https://omni-labo.github.io/kosodate-navi/" class="underline">子育てのお金と手続きナビ</a> ｜ <a href="https://omni-labo.github.io/inu-navi/" class="underline">わんこと暮らしナビ</a> ｜ <a href="https://omni-labo.github.io/kakei-navi/" class="underline">家計見直しナビ</a> ｜ <a href="https://omni-labo.github.io/ryoko-navi/" class="underline">子連れ家族旅行ナビ</a> ｜ <a href="https://omni-labo.github.io/jitan-navi/" class="underline">時短家電ナビ</a> ｜ <a href="https://omni-labo.github.io/kyoiku-navi/" class="underline">子どもの習い事ナビ</a> ｜ <a href="https://omni-labo.github.io/work-navi/" class="underline">在宅ワーク環境ナビ</a> ｜ <a href="https://omni-labo.github.io/takushoku-navi/" class="underline">宅食・健康ごはんナビ</a> ｜ <a href="https://omni-labo.github.io/car-navi/" class="underline">カー用品ナビ</a> ｜ <a href="https://omni-labo.github.io/baby-navi/" class="underline">ベビー用品ナビ</a> ｜ <a href="https://omni-labo.github.io/hikkoshi-navi/" class="underline">引越し・新生活ナビ</a> ｜ <a href="https://omni-labo.github.io/biyou-navi/" class="underline">スキンケア入門ナビ</a> ｜ <a href="https://omni-labo.github.io/fitness-navi/" class="underline">おうちフィットネスナビ</a> ｜ <a href="https://omni-labo.github.io/engei-navi/" class="underline">ガーデニング入門ナビ</a> ｜ <a href="https://omni-labo.github.io/diy-navi/" class="underline">DIY入門ナビ</a> ｜ <a href="https://omni-labo.github.io/tsuri-navi/" class="underline">釣り入門ナビ</a> ｜ <a href="https://omni-labo.github.io/tozan-navi/" class="underline">登山・ハイキング入門ナビ</a> ｜ <a href="https://omni-labo.github.io/bosai-navi/" class="underline">防災グッズナビ</a> ｜ <a href="https://omni-labo.github.io/gift-navi/" class="underline">ギフト選びナビ</a></p>
 </section>
 </main>
-
-<footer class="bg-white border-t border-[#DCE3D2]">
-<div class="max-w-4xl mx-auto px-4 py-6 text-center text-xs text-stone-500 space-y-2">
-<p>本サイトはアフィリエイト広告（Amazonアソシエイト、楽天アフィリエイト等）を利用しています。</p>
-<p>Amazonのアソシエイトとして、当メディアは適格販売により収入を得ています。</p>
-<p><a href="privacy.html" class="underline">プライバシーポリシー・運営者情報</a></p>
-<p>© キャンプラボ編集部</p>
+<footer class="site-foot">
+<div class="foot-in">
+<p class="foot-logo">家族キャンプ入門<span class="accent">ナビ</span></p>
+<nav class="foot-nav">
+<a href="index.html">トップ</a>
+<a href="index.html#articles">記事一覧</a>
+<a href="privacy.html">プライバシーポリシー・運営者情報</a>
+</nav>
+<p class="foot-note">本サイトはアフィリエイト広告（Amazonアソシエイト、楽天アフィリエイト等）を利用しています。<br>Amazonのアソシエイトとして、当メディアは適格販売により収入を得ています。</p>
+<p class="foot-note" style="margin-top:.6rem;">© キャンプラボ編集部</p>
 </div>
 </footer>
-
 </body>
 </html>
