@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>キャンプ持ち物チェックリスト生成｜人数・季節・宿泊数で自動表示｜家族キャンプ入門ナビ</title>
+<meta name="description" content="人数・季節・宿泊数を選ぶだけで、キャンプに必要な持ち物リストを数量つきで表示する無料ツールです。チェックを付けながら準備でき、印刷にも対応。入力内容はブラウザ内だけで処理され、送信・保存はされません。">
+<link rel="canonical" href="https://omni-labo.github.io/camp-navi/tools/mochimono-list/">
+<meta property="og:title" content="キャンプ持ち物チェックリスト生成｜人数・季節・宿泊数で自動表示｜家族キャンプ入門ナビ">
+<meta property="og:description" content="人数・季節・宿泊数を選ぶだけで、キャンプに必要な持ち物リストを数量つきで表示する無料ツールです。チェックを付けながら準備でき、印刷にも対応。入力内容はブラウザ内だけで処理され、送信・保存はされません。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://omni-labo.github.io/camp-navi/tools/mochimono-list/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6EC;
+  --paper-deep:#EFE7D0;
+  --ink:#2A2B22;
+  --ink-soft:#57534A;
+  --ink-faint:#8A8578;
+  --red:#2F5D3A;
+  --red-deep:#22452B;
+  --line:#D9D0B4;
+  --line-dark:#2A2B22;
+  --card:#FFFFFF;
+  --gold:#A8742A;
+  --green:#4F7D4A;
+  --accent-red:#2F5D3A;
+  --sans:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--red);color:#fff;}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem;}
+
+/* ---------- ヘッダー ---------- */
+.site-head{border-bottom:2px solid var(--line-dark);background:var(--paper);}
+.site-head-in{max-width:46rem;margin:0 auto;padding:.9rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.logo{font-family:"Shippori Mincho",serif;font-weight:800;font-size:1.2rem;letter-spacing:.04em;text-decoration:none;color:var(--ink);white-space:nowrap;}
+.logo .accent{color:var(--red);}
+.logo small{display:block;font-weight:500;font-size:.6rem;letter-spacing:.28em;color:var(--ink-faint);margin-top:.1rem;}
+.head-link{font-size:.82rem;font-weight:500;color:var(--ink-soft);text-decoration:none;border-bottom:2px solid transparent;}
+.head-link:hover{color:var(--red);border-bottom-color:var(--red);}
+
+/* ---------- ヒーロー ---------- */
+.hero{padding:2.2rem 0 1.2rem;text-align:center;}
+.hero .kicker{font-size:.72rem;letter-spacing:.3em;color:var(--red);font-weight:700;}
+.hero h1{font-weight:900;font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.35;letter-spacing:.03em;margin:.7rem 0 .8rem;}
+.hero p{color:var(--ink-soft);font-size:.95rem;max-width:34rem;margin:0 auto;}
+
+/* ---------- 入力カード ---------- */
+.tool-card{
+  background:var(--card);
+  border:1.5px solid var(--line-dark);
+  border-radius:14px;
+  padding:1.6rem 1.4rem;
+  margin:1.6rem 0 1rem;
+  box-shadow:0 4px 0 var(--paper-deep);
+}
+.tool-card h2{font-size:1rem;font-weight:900;margin-bottom:.4rem;}
+.tool-card .lead-note{font-size:.85rem;color:var(--ink-soft);margin-bottom:1.1rem;}
+.fee-row{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.55rem 0;border-bottom:1px dashed var(--line);
+}
+.fee-row:last-of-type{border-bottom:none;}
+.fee-row label{font-weight:700;font-size:.93rem;flex:1;}
+.fee-row label .sub{display:block;font-weight:500;font-size:.76rem;color:var(--ink-faint);}
+.fee-input{display:flex;align-items:center;gap:.35rem;}
+.fee-input input{
+  width:8.5rem;text-align:right;
+  font-family:var(--sans);font-size:1.05rem;color:var(--ink);
+  border:1.5px solid var(--line);border-radius:10px;padding:.5rem .7rem;background:#fff;
+}
+.fee-input input:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red);}
+.fee-input .yen{font-size:.85rem;color:var(--ink-soft);font-weight:600;}
+.btn{
+  font-family:var(--sans);font-weight:700;font-size:1rem;cursor:pointer;
+  background:var(--red);color:#fff;border:none;border-radius:10px;padding:.65rem 1.6rem;
+  transition:background .15s;width:100%;margin-top:1.2rem;
+}
+.btn:hover{background:var(--red-deep);}
+.btn-sub{
+  background:#fff;color:var(--ink-soft);border:1.5px solid var(--line);
+  font-size:.88rem;padding:.5rem 1.1rem;border-radius:999px;cursor:pointer;font-weight:600;font-family:var(--sans);
+}
+.btn-sub:hover{border-color:var(--red);color:var(--red-deep);}
+.privacy-note{margin-top:1rem;font-size:.8rem;color:var(--ink-faint);background:var(--paper);border:1px dashed var(--line);border-radius:8px;padding:.55rem .8rem;}
+
+/* ---------- 結果 ---------- */
+.result-head{display:none;margin:2rem 0 .4rem;}
+.result-head h2{font-size:1.35rem;font-weight:900;letter-spacing:.03em;}
+.total-box{
+  display:none;margin-top:1.2rem;background:var(--card);border:1.5px solid var(--line-dark);
+  border-radius:14px;padding:1.3rem 1.4rem;box-shadow:0 4px 0 var(--paper-deep);
+}
+.total-box .row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.35rem 0;flex-wrap:wrap;}
+.total-box .row .k{font-weight:700;font-size:.95rem;}
+.total-box .row .v{font-weight:900;font-size:1.5rem;}
+.total-box .row .v small{font-size:.85rem;font-weight:700;color:var(--ink-soft);}
+.total-box .row.save .v{color:var(--accent-red);}
+.total-box .note{font-size:.82rem;color:var(--ink-faint);margin-top:.5rem;}
+.rank-grid{margin-top:1.2rem;display:flex;flex-direction:column;gap:1rem;}
+.item{
+  background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gray,#8A8578);
+  border-radius:10px;padding:1.1rem 1.2rem;
+}
+.item.rank-1{border-left-color:var(--accent-red);}
+.item.rank-2{border-left-color:var(--gold);}
+.item.rank-3{border-left-color:var(--green);}
+.item-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;}
+.chip{font-size:.72rem;font-weight:700;letter-spacing:.06em;padding:.12rem .6rem;border-radius:999px;background:var(--paper-deep);color:var(--ink-soft);}
+.item h3{font-size:1.08rem;font-weight:900;margin:.45rem 0 .2rem;}
+.item .big{font-weight:700;font-size:1.05rem;}
+.item .big .num{font-size:1.5rem;color:var(--red-deep);font-weight:900;}
+.item .formula{font-size:.86rem;color:var(--ink-soft);margin-top:.15rem;}
+.item .note{font-size:.88rem;color:var(--ink-soft);margin-top:.45rem;}
+.table-wrap{display:none;margin-top:1.6rem;}
+.table-wrap h3{font-size:1.05rem;font-weight:900;margin-bottom:.6rem;}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.9rem;}
+th,td{padding:.55rem .7rem;border-bottom:1px solid var(--line);text-align:right;}
+th:first-child,td:first-child{text-align:left;}
+thead th{background:var(--paper-deep);font-weight:700;}
+tbody tr:last-child td{border-bottom:none;}
+.bar-cell{min-width:7rem;}
+.bar{height:.55rem;background:var(--paper-deep);border-radius:999px;overflow:hidden;}
+.bar i{display:block;height:100%;background:var(--red);}
+.result-actions{display:none;margin:.8rem 0 0;}
+
+/* ---------- 関連リンク・注意書き・フッター ---------- */
+.related{margin:2.2rem 0 0;}
+.related h2{font-size:1.1rem;font-weight:900;margin-bottom:.6rem;}
+.related ul{list-style:none;}
+.related li{border-bottom:1px solid var(--line);}
+.related a{display:block;padding:.65rem .2rem;text-decoration:none;font-weight:600;font-size:.95rem;}
+.related a:hover{color:var(--red);}
+.related .arr{color:var(--red);margin-left:.4rem;}
+.disclaimer{
+  margin:2.2rem 0;background:var(--paper-deep);border-radius:10px;padding:1.1rem 1.2rem;
+  font-size:.84rem;color:var(--ink-soft);
+}
+.disclaimer h2{font-size:.95rem;color:var(--ink);margin-bottom:.4rem;}
+.disclaimer ul{padding-left:1.2rem;}
+.site-foot{border-top:1px solid var(--line);margin-top:2.6rem;padding:1.4rem 0 2.2rem;text-align:center;font-size:.82rem;color:var(--ink-faint);}
+.site-foot a{color:var(--ink-soft);font-weight:600;text-decoration:none;}
+.site-foot a:hover{color:var(--red);}
+
+@media (max-width:560px){
+  .tool-card{padding:1.3rem 1rem;}
+  .fee-row{flex-direction:column;align-items:flex-start;gap:.3rem;}
+  .fee-input input{width:10rem;}
+  .item{padding:1rem;}
+  .bar-cell{display:none;}
+}
+@media print{
+  .tool-card,.result-actions,.site-head,.hero p{display:none;}
+  body{background:#fff;}
+  .item,.total-box{break-inside:avoid;border:1px solid #ccc;}
+}
+
+.pr-note{font-size:.8rem;color:var(--ink-faint);text-align:center;margin:.6rem 0 0;}
+.select-input select{font-family:var(--sans);font-size:1rem;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:.5rem .7rem;background:#fff;}
+.err{display:none;color:#B0483A;font-weight:700;font-size:.9rem;margin-top:.8rem;}
+.pack-list{list-style:none;margin-top:.6rem;}
+.pack-list li{display:flex;gap:.6rem;align-items:flex-start;padding:.35rem 0;border-bottom:1px dashed var(--line);font-size:.95rem;}
+.pack-list li:last-child{border-bottom:none;}
+.pack-list input{width:1.15rem;height:1.15rem;margin-top:.3rem;flex:none;}
+.pack-list li.done .nm{color:var(--ink-faint);text-decoration:line-through;}
+.pack-list .qty{margin-left:auto;font-weight:700;white-space:nowrap;font-size:.88rem;}
+.progress-line{display:none;font-weight:700;margin-top:1rem;}
+table.tbl{width:100%;border-collapse:collapse;font-size:.93rem;margin-top:.6rem;}
+table.tbl th,table.tbl td{border-bottom:1px dashed var(--line);padding:.45rem .3rem;text-align:right;}
+table.tbl th:first-child,table.tbl td:first-child{text-align:left;}
+</style>
+</head>
+<body>
+
+<header class="site-head"><div class="site-head-in">
+<a class="logo" href="../../">家族キャンプ<span class="accent">入門ナビ</span><small>FREE TOOL</small></a>
+<a class="head-link" href="../../">記事一覧へ</a></div></header>
+<main class="wrap">
+<section class="hero"><p class="kicker">FREE TOOL</p>
+<h1>キャンプ持ち物<br>チェックリスト生成</h1>
+<p>人数・季節・宿泊数を選ぶだけで、そのキャンプに必要な持ち物リストを表示します。チェックを付けながら準備でき、印刷にも対応しています。</p>
+<p class="pr-note">※このページにはアフィリエイト広告（PR）が含まれます。</p></section>
+
+<section class="tool-card" aria-label="入力フォーム">
+<h2>キャンプの条件を選んでください</h2>
+<p class="lead-note">着替えなどの数量は、人数と日数から自動で計算します。レンタルや手ぶらプランを使う場合は、不要な項目を読み飛ばしてください。</p>
+<div class="fee-row"><label for="adults">大人<span class="sub">中学生以上</span></label>
+<div class="fee-input"><input type="number" id="adults" min="1" step="1" value="2" inputmode="numeric"><span class="yen">人</span></div></div>
+<div class="fee-row"><label for="kids">子ども<span class="sub">小学生以下。0人でも可</span></label>
+<div class="fee-input"><input type="number" id="kids" min="0" step="1" value="1" inputmode="numeric"><span class="yen">人</span></div></div>
+<div class="fee-row"><label for="season">季節<span class="sub">行く時期に近いものを選択</span></label>
+<div class="select-input"><select id="season">
+<option value="spring">春</option><option value="summer" selected>夏</option>
+<option value="autumn">秋</option><option value="winter">冬</option></select></div></div>
+<div class="fee-row"><label for="nights">宿泊数<span class="sub">日帰りは0泊</span></label>
+<div class="select-input"><select id="nights">
+<option value="0">日帰り（0泊）</option><option value="1" selected>1泊2日</option>
+<option value="2">2泊3日</option><option value="3">3泊以上</option></select></div></div>
+<button type="button" class="btn" id="build">持ち物リストを表示する</button>
+<p class="privacy-note">入力内容は、お使いのブラウザの中だけで処理されます。サーバーへの送信や保存は一切行いません。</p>
+</section>
+
+<section aria-live="polite">
+<div class="result-head" id="result-head"><h2>持ち物リスト</h2><p id="result-sub"></p></div>
+<p class="progress-line" id="progress-line"></p>
+<div class="rank-grid" id="result-grid"></div>
+<div class="result-actions" id="result-actions" style="display:none">
+<button type="button" class="btn-sub" id="print-btn">このリストを印刷する</button></div>
+</section>
+
+<nav class="related"><h2>準備の進め方はこちら</h2><ul>
+<li><a href="../../dougu.html">初心者のキャンプ道具リスト｜必須のもの・後回しでいいものと予算の目安<span class="arr">→</span></a></li>
+<li><a href="../../tent.html">ファミリーテントの選び方<span class="arr">→</span></a></li>
+<li><a href="../../kozure.html">子連れキャンプの注意点<span class="arr">→</span></a></li>
+<li><a href="../../rental.html">レンタルを活用するキャンプの始め方｜手ぶらプランと購入との費用比較<span class="arr">→</span></a></li>
+</ul></nav>
+
+<section class="disclaimer"><h2>ご利用にあたって・出典</h2><ul>
+<li>このリストは一般的な家族キャンプを想定した目安です。キャンプ場のルール（直火の可否、ゴミの持ち帰り、チェックイン時間など）は施設ごとに異なるため、予約先の公式案内で必ず確認してください。</li>
+<li>食品の保冷・加熱・手洗いなど食中毒予防の基本は、厚生労働省の案内が参考になります。生ものは保冷を切らさず、加熱は中心まで十分に行ってください。</li>
+<li>川や海など水辺で遊ぶ場合は、子どもにライフジャケットを着せ、天候や増水の情報に注意してください（消防庁・国土交通省の水難事故防止の案内参照）。</li>
+<li>冬キャンプや標高の高い場所では、季節の想定以上に冷え込むことがあります。天気予報と最低気温を確認し、防寒は多めに準備してください。</li>
+</ul>
+<p style="margin-top:1rem;font-size:.9rem;">不足している道具を探す（PR）：<a href="//af.moshimo.com/af/c/click?a_id=5926955&p_id=170&pc_id=185&pl_id=4064" rel="nofollow">Amazonでキャンプ用品を探す</a> ／ <a href="https://af.moshimo.com/af/c/click?a_id=5925229&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%97%20%E9%81%93%E5%85%B7%2F" rel="nofollow">楽天市場でキャンプ道具を探す</a></p>
+</section>
+</main>
+<footer class="site-foot"><p><a href="../../">家族キャンプ入門ナビ</a> の無料ツールです</p>
+<p class="foot-note">本サイトはアフィリエイト広告（Amazonアソシエイト、楽天アフィリエイト等）を利用しています。<br>Amazonのアソシエイトとして、当メディアは適格販売により収入を得ています。</p></footer>
+
+<script>
+'use strict';
+
+var SEASON_LABELS={spring:'春',summer:'夏',autumn:'秋',winter:'冬'};
+function buildCampList(adults,kids,season,nights){
+  var people=adults+kids, days=nights+1, cats=[];
+  function cat(name,items){cats.push({name:name,items:items});}
+  if(nights>0){
+    cat('宿泊・寝具',[
+      ['テント（人数表記に余裕のあるもの）','1張'],
+      ['グランドシート・ペグ・ハンマー','1式'],
+      ['寝袋（季節に合った温度対応のもの）',people+'人分'],
+      ['マット・エアーベッド',people+'人分'],
+      ['ランタン（メイン＋手元用）','2個以上'],
+      ['懐中電灯・ヘッドライト（夜のトイレ用）',people+'個']
+    ]);
+  } else {
+    cat('日帰りの基本',[
+      ['タープ・サンシェード','1張'],
+      ['レジャーシート','1枚'],
+      ['ランタン（夕方までいる場合）','1個']
+    ]);
+  }
+  cat('調理・食事',[
+    ['クーラーボックス＋保冷剤','1個'],
+    ['飲料水（人数×日数分＋予備）',(people*days)+'人日分'],
+    ['食材・調味料・油','献立分'],
+    ['バーナー・燃料（キャンプ場の火気ルールを確認）','1式'],
+    ['鍋・フライパン・包丁・まな板','1式'],
+    ['食器・カトラリー',people+'人分'],
+    ['キッチンペーパー・ウェットティッシュ','各1'],
+    ['ゴミ袋（分別用に複数枚）',(days+1)+'枚以上']
+  ]);
+  cat('衣類・身の回り',[
+    ['着替え（下着・靴下を含む）','1人'+(days+1)+'組'],
+    ['防寒着・上着（朝晩の冷え込み用）',people+'人分'],
+    ['雨具（レインウェア・傘）',people+'人分'],
+    ['タオル・洗面用具',people+'人分'],
+    ['帽子・日焼け止め',people+'人分'],
+    ['常備薬・絆創膏・消毒用品','1式'],
+    ['モバイルバッテリー・充電ケーブル','1式'],
+    ['現金（施設利用料・薪代など）','小銭含む']
+  ]);
+  var seasonItems={
+    spring:[['花粉対策（マスク・目薬など）','必要な人分'],['朝晩の防寒を厚めに','1人1着追加']],
+    summer:[['虫除け・虫刺され薬','1式'],['日よけ（タープ・帽子）','1式'],['水遊び用品・ライフジャケット（水辺の場合）',people+'人分'],['塩分補給・経口補水液など熱中症対策','人数分']],
+    autumn:[['朝晩の防寒着を厚めに','1人1着追加'],['虫除け（秋も活動する虫がいます）','1式']],
+    winter:[['厚手の防寒着・手袋・ネックウォーマー',people+'人分'],['寝袋の保温強化（毛布・湯たんぽなど）',people+'人分'],['カイロ','人数×日数分'],['一酸化炭素に注意（テント内で火器を使わない）','必須']]
+  };
+  cat(SEASON_LABELS[season]+'の追加アイテム',seasonItems[season]);
+  if(kids>0){
+    cat('子ども用',[
+      ['子どもの着替えは多めに（汚れ・水濡れ用）','1人'+(days+2)+'組'],
+      ['おむつ・おしりふき（必要な場合）','日数分＋予備'],
+      ['子どもの食器・ストローマグなど','子ども分'],
+      ['おもちゃ・絵本（夜や雨の時間用）','少量'],
+      ['母子健康手帳・保険証のコピー','1式']
+    ]);
+  }
+  var total=0; cats.forEach(function(c){total+=c.items.length;});
+  return {cats:cats,total:total,people:people,days:days};
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+if(typeof window!=='undefined'&&typeof document!=='undefined'&&document.getElementById){
+ document.addEventListener('DOMContentLoaded',function(){
+  var grid=document.getElementById('result-grid');
+  function progress(){
+    var boxes=grid.querySelectorAll('.pack-check'),done=0;
+    for(var i=0;i<boxes.length;i++)if(boxes[i].checked)done++;
+    document.getElementById('progress-line').textContent='準備できたもの：'+done+' / '+boxes.length+' 点'+(boxes.length&&done===boxes.length?'　準備完了です。良いキャンプを！':'');
+  }
+  document.getElementById('build').addEventListener('click',function(){
+    var adults=Math.max(1,Math.floor(Number(document.getElementById('adults').value)||1));
+    var kids=Math.max(0,Math.floor(Number(document.getElementById('kids').value)||0));
+    var season=document.getElementById('season').value;
+    var nights=Number(document.getElementById('nights').value)||0;
+    var r=buildCampList(adults,kids,season,nights);
+    document.getElementById('result-sub').textContent=
+      '大人'+adults+'人'+(kids?'・子ども'+kids+'人':'')+' × '+SEASON_LABELS[season]+' × '+(nights?nights+'泊'+(nights+1)+'日':'日帰り')+' のリスト（全'+r.total+'点）です。詰めたものからチェックを付けてください。';
+    grid.innerHTML=r.cats.map(function(c){
+      return '<div class="item"><h3>'+esc(c.name)+'</h3><ul class="pack-list">'+
+        c.items.map(function(it){return '<li><input type="checkbox" class="pack-check"><span class="nm">'+esc(it[0])+'</span><span class="qty">'+esc(it[1])+'</span></li>';}).join('')+
+        '</ul></div>';
+    }).join('');
+    var boxes=grid.querySelectorAll('.pack-check');
+    for(var j=0;j<boxes.length;j++)boxes[j].addEventListener('change',function(){
+      this.closest('li').classList.toggle('done',this.checked);progress();});
+    document.getElementById('result-head').style.display='block';
+    document.getElementById('progress-line').style.display='block';
+    document.getElementById('result-actions').style.display='block';
+    progress();
+    document.getElementById('result-head').scrollIntoView({behavior:'smooth'});
+  });
+  document.getElementById('print-btn').addEventListener('click',function(){window.print();});
+ });
+}
+
+</script>
+</body>
+</html>
