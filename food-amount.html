@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>キャンプの食材量を無料計算｜人数と食事回数から肉・野菜・米・飲み物の目安｜家族キャンプ入門ナビ</title>
+<meta name="description" content="大人と子どもの人数、夕食・朝食の回数、メニューを選ぶと、キャンプで必要な肉・野菜・お米・飲み物の買い出し量の目安を計算できる無料ツール。買いすぎと不足を減らす下ごしらえに使えます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://omni-labo.github.io/camp-navi/food-amount.html">
+<meta property="og:title" content="キャンプの食材量を無料計算｜人数と食事回数から肉・野菜・米・飲み物の目安｜家族キャンプ入門ナビ">
+<meta property="og:description" content="大人と子どもの人数、夕食・朝食の回数、メニューを選ぶと、キャンプで必要な肉・野菜・お米・飲み物の買い出し量の目安を計算できる無料ツール。買いすぎと不足を減らす下ごしらえに使えます。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://omni-labo.github.io/camp-navi/food-amount.html">
+<meta property="og:site_name" content="家族キャンプ入門ナビ">
+<meta property="og:image" content="https://images.pexels.com/photos/4909107/pexels-photo-4909107.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="キャンプの食材量を無料計算｜人数と食事回数から肉・野菜・米・飲み物の目安｜家族キャンプ入門ナビ">
+<meta name="twitter:description" content="大人と子どもの人数、夕食・朝食の回数、メニューを選ぶと、キャンプで必要な肉・野菜・お米・飲み物の買い出し量の目安を計算できる無料ツール。買いすぎと不足を減らす下ごしらえに使えます。">
+<meta name="twitter:image" content="https://images.pexels.com/photos/4909107/pexels-photo-4909107.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "キャンプの食材量を無料計算｜人数と食事回数から肉・野菜・米・飲み物の目安",
+  "description": "大人と子どもの人数、夕食・朝食の回数、メニューを選ぶと、キャンプで必要な肉・野菜・お米・飲み物の買い出し量の目安を計算できる無料ツール。買いすぎと不足を減らす下ごしらえに使えます。",
+  "author": {"@type": "Organization", "name": "キャンプラボ編集部"},
+  "publisher": {"@type": "Organization", "name": "家族キャンプ入門ナビ"},
+  "mainEntityOfPage": "https://omni-labo.github.io/camp-navi/food-amount.html",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "image": "https://images.pexels.com/photos/4909107/pexels-photo-4909107.jpeg?auto=compress&cs=tinysrgb&w=1200"
+}
+</script>
+<style>
+.tool-box{border:2px solid currentColor;border-radius:12px;padding:1.1rem 1.1rem .6rem;margin:1.2rem 0}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.9rem}
+.tool-grid label{display:block;font-weight:700;font-size:.9rem}
+.tool-grid input,.tool-grid select{display:block;width:100%;box-sizing:border-box;margin-top:.35rem;padding:.65rem;font-size:1.05rem;border:1px solid #888;border-radius:8px;background:#fff;color:#111}
+.tool-result{font-size:1.08rem;line-height:1.9;margin:1rem 0;padding:.9rem 1rem;background:rgba(127,127,127,.12);border-radius:10px}
+.tool-result strong{font-size:1.25rem}
+.tool-note{font-size:.85rem;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="site-head">
+<div class="site-head-in">
+<a href="index.html" class="logo">家族キャンプ入門<span class="accent">ナビ</span><small>FAMILY CAMP NAVI</small></a>
+<nav class="site-nav">
+<a href="index.html#articles">記事一覧</a>
+<a href="index.html#categories">カテゴリ</a>
+<a href="privacy.html">運営者情報</a>
+</nav>
+</div>
+</header>
+<main class="wrap-narrow">
+<nav class="crumbs">
+<a href="index.html">トップ</a><span class="sep">›</span><span>無料ツール</span><span class="sep">›</span><span>キャンプの食材量を無料計算｜人数と食事回数から肉・野菜・米・飲み物の目安</span>
+</nav>
+<span class="kicker">無料ツール</span>
+<h1 class="article-title">キャンプの食材量を無料計算｜人数と食事回数から肉・野菜・米・飲み物の目安</h1>
+<p class="lede">人数と食事の回数を入れると、買い出し量の目安が出ます。家族キャンプの食材リスト作りに使ってください。</p>
+<div class="byline">
+<span class="who">キャンプラボ編集部</span>
+<span>公開：2026年12月18日</span>
+<span>読了目安：約4分</span>
+</div>
+<p class="pr-note">※この記事にはアフィリエイト広告（PR）が含まれます。計算はこのページ内だけで行い、入力内容は送信・保存されません。</p>
+<nav class="toc">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#tool">キャンプの食材量を計算する</a></li>
+<li><a href="#formula">計算の前提と出典</a></li>
+<li><a href="#safety">注意書き（免責）</a></li>
+</ol>
+</nav>
+<div class="prose">
+<section id="tool">
+<h2><span class="no">01</span>キャンプの食材量を計算する</h2>
+<p>人数と食事の回数を入れると、肉・野菜・米・飲み物の<strong>買い出し量の目安</strong>が出ます。子どもは大人0.5人分として数えます。</p>
+<div class="tool-box">
+<div class="tool-grid">
+<label>大人の人数<input id="adults" type="number" min="0" step="1" value="2"></label>
+<label>子どもの人数<input id="kids" type="number" min="0" step="1" value="1"></label>
+<label>夕食の回数<input id="dinners" type="number" min="0" step="1" value="1"></label>
+<label>朝食の回数<input id="breakfasts" type="number" min="0" step="1" value="1"></label>
+<label>夕食のメイン
+<select id="menu">
+<option value="250,200" selected>バーベキュー（肉多め）</option>
+<option value="120,250">カレー・シチュー</option>
+<option value="150,300">鍋</option>
+<option value="180,200">炒め物・鉄板焼き</option>
+</select></label>
+<label>お米を炊く回数<input id="riceMeals" type="number" min="0" step="1" value="2"></label>
+<label>1人1食のお米（合）<input id="riceGo" type="number" min="0" step="0.1" value="0.7"></label>
+<label>飲み物（1人1日・L）<input id="drink" type="number" min="0" step="0.1" value="1.5"></label>
+<label>滞在日数<input id="days" type="number" min="0" step="0.5" value="1.5"></label>
+</div>
+<div class="tool-result" id="result" aria-live="polite"></div>
+<p class="tool-note">夕食1回あたり大人1人分の目安：バーベキューは肉250g・野菜200g、カレーは肉120g・野菜250g、鍋は肉150g・野菜300g、炒め物は肉180g・野菜200g。朝食は夕食の半量として計算しています。</p>
+</div>
+</section>
+<section id="formula">
+<h2><span class="no">02</span>計算の前提と出典</h2>
+<p>1食あたりの量は、厚生労働省「日本人の食事摂取基準」が示す成人の1日のエネルギー必要量（活動量で前後します）を土台に、屋外で動く分を少し多めに見た編集部の目安です（出典：<a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/eiyou/syokuji_kijyun.html" rel="nofollow">厚生労働省 日本人の食事摂取基準</a>）。お米は1合＝約150g、炊く水は米の重量の約1.2倍を目安にしています。</p>
+<p>食欲やメニューの組み合わせ（副菜・汁物・デザートの有無）で適量は変わります。まずはこの量で買い出しリストを作り、家族の普段の食事量に合わせて増減してください。</p>
+</section>
+<section id="safety">
+<h2><span class="no">03</span>注意書き（免責）</h2>
+<ul>
+<li><strong>この計算は買い出しの目安です。</strong>余らせるより、傷ませないことを優先してください。生肉・生魚はクーラーボックスで十分に冷やし、早めに使い切ってください。</li>
+<li>食中毒予防の基本は「つけない・増やさない・やっつける」です。保冷と加熱の目安は<a href="gohan.html">キャンプのごはん作りと食品衛生の基本</a>で確認してください。</li>
+<li>飲み物の量は季節と活動量で大きく変わります。夏場やよく動く日は多めに用意し、現地で買えるかどうかも事前に確認してください。</li>
+</ul>
+<p>持ち物全体の確認は<a href="tools/mochimono-list/">キャンプ持ち物チェックリスト生成</a>も合わせてどうぞ。調理用品を探すときは、Amazon・楽天市場のキャンプ調理用品も便利です（PR）。</p>
+</section>
+<script>
+(function(){
+  var ids=['adults','kids','dinners','breakfasts','menu','riceMeals','riceGo','drink','days'];
+  function num(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)&&v>0?v:0;}
+  function kg(g){return g>=1000?(g/1000).toFixed(1)+'kg':Math.round(g/10)*10+'g';}
+  function calc(){
+    var people=num('adults')+num('kids')*0.5;
+    var mv=document.getElementById('menu').value.split(',');
+    var meatPer=parseFloat(mv[0]), vegPer=parseFloat(mv[1]);
+    var meals=num('dinners')+num('breakfasts')*0.5;
+    var meat=people*meatPer*meals, veg=people*vegPer*meals;
+    var riceGoTotal=people*num('riceGo')*num('riceMeals');
+    var riceG=riceGoTotal*150;
+    var drinkL=(num('adults')+num('kids'))*num('drink')*num('days');
+    document.getElementById('result').innerHTML=
+      '肉・魚介の目安：<strong>約'+kg(meat)+'</strong><br>'+
+      '野菜の目安：<strong>約'+kg(veg)+'</strong><br>'+
+      'お米：<strong>約'+riceGoTotal.toFixed(1)+'合</strong>（約'+Math.round(riceG)+'g／炊く水 約'+Math.round(riceG*1.2)+'ml）<br>'+
+      '飲み物：<strong>約'+drinkL.toFixed(1)+'L</strong>（氷は別に1〜2kgあると安心です）';
+  }
+  ids.forEach(function(id){document.getElementById(id).addEventListener('input',calc);document.getElementById(id).addEventListener('change',calc);});
+  calc();
+})();
+</script>
+<p style="text-align:center;margin:16px 0 4px;"><a href="//af.moshimo.com/af/c/click?a_id=5926955&p_id=170&pc_id=185&pl_id=4064" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc>Amazonでキャンプ調理用品を探す</a><img src="//i.moshimo.com/af/i/impression?a_id=5926955&p_id=170&pc_id=185&pl_id=4064" width="1" height="1" style="border:none;" loading="lazy"></p>
+<p style="text-align:center;margin:16px 0 4px;"><a href="https://af.moshimo.com/af/c/click?a_id=5925229&p_id=54&pc_id=54&pl_id=616&url=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%97%20%E8%AA%BF%E7%90%86%E7%94%A8%E5%93%81%2F" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc>楽天市場でキャンプ 調理用品を探す</a><img src="//i.moshimo.com/af/i/impression?a_id=5925229&p_id=54&pc_id=54&pl_id=616" width="1" height="1" style="border:none;" loading="lazy"></p>
+</div>
+<div class="author-box">
+<div class="author-mark">キ</div>
+<div>
+<h3>キャンプラボ編集部</h3>
+<p>初心者と子連れ家族のためのキャンプ情報を編集しています。道具の価格やキャンプ場の料金は変動するため目安として記載し、安全に関する内容は一般的な注意事項として、メーカーやキャンプ場の公式情報を確認しながらまとめています。</p>
+</div>
+</div>
+<div class="related">
+<div class="related-head"><h2>関連記事</h2></div>
+<ul>
+<li><a href="gohan.html">キャンプのごはん作りと食品衛生の基本<span class="arr">→</span></a></li>
+<li><a href="tools/mochimono-list/">キャンプ持ち物チェックリスト生成<span class="arr">→</span></a></li>
+<li><a href="dougu.html">キャンプ道具の準備リスト<span class="arr">→</span></a></li>
+<li><a href="kozure.html">子連れキャンプの心得<span class="arr">→</span></a></li>
+</ul>
+</div>
+</main>
+<footer class="site-foot">
+<div class="foot-in">
+<p class="foot-logo">家族キャンプ入門<span class="accent">ナビ</span></p>
+<nav class="foot-nav">
+<a href="index.html">トップ</a>
+<a href="index.html#articles">記事一覧</a>
+<a href="privacy.html">プライバシーポリシー・運営者情報</a>
+<a href="policy.html">選定基準・編集ポリシー</a>
+</nav>
+<p class="foot-note">本サイトはアフィリエイト広告（Amazonアソシエイト、楽天アフィリエイト等）を利用しています。<br>Amazonのアソシエイトとして、当メディアは適格販売により収入を得ています。</p>
+<p class="foot-note" style="margin-top:.6rem;">© キャンプラボ編集部</p>
+</div>
+</footer>
+<script>
+(function(){
+  var bar=document.getElementById('progress');
+  function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+</body>
+</html>
